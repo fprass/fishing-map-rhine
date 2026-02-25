@@ -25,6 +25,22 @@ export default function Map(){
         return () => navigator.geolocation.clearWatch(watchId)
     }, []);
 
+    const userIcon = L.divIcon({
+        html: `
+        <div class='flex items-center justify-center'>
+            <div class='absolute w-10 h-10 bg-blue-500 rounded-full animate-ping opacity-20'></div>
+            <div class='absolute w-6 h-6 bg-blue-500 rounded-full animate-pulse opacity-40'></div>
+
+            <div class='relative bg-white w-8 h-8 flex items-center justify-center rounded-full border-2 border-blue-600 shadow-xl text-sm'>
+            🎣
+            </div>
+        </div>
+        `,
+        className: '',
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
+    });
+
 
     const zoneStyle = {
         fillColor: '#ff0000',
@@ -43,8 +59,11 @@ export default function Map(){
                 </TileLayer>
                 <GeoJSON data={zonenDaten} style={zoneStyle}></GeoJSON>
                 {userPos && ( //if not null
-                    <Marker position={userPos}>
-                        <Popup>Hier stehst du mit deiner Angel!</Popup>
+                    <Marker 
+                    position={userPos}
+                    icon={userIcon}
+                    >
+                        <Popup>Petri Heil! Hier stehst du mit deiner Angel!</Popup>
                     </Marker>
                 )}
             </MapContainer>
