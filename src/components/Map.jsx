@@ -6,6 +6,7 @@ import zonenDaten from '../data/rhein_zonen.json'
 export default function Map(){
 
     const [userPos, setUserPos] = useState(null);
+    const [isInsideRestrictedZone, setIsInsideRestrictedZone] = useState(false);
 
     useEffect (() => {
         //darf ich GPS nutzen?
@@ -15,7 +16,10 @@ export default function Map(){
                 // latitude Breitengrad (norden süden)
                 // longitude Längengrad (Längengrad)
                 const {latitude, longitude} = position.coords;
-                setUserPos([latitude, longitude]) //useState oben füllen mit gespeicherten Daten
+                let currentLocattion = [latitude, longitude] 
+                setUserPos(currentLocattion) //useState oben füllen mit gespeicherten Daten
+                let polygonCoordinates = zonenDaten.features[0].geometry.coordinates[0]
+                setIsInsideRestrictedZone(isInsideZone(currentLocattion, polygonCoordinates))
             },
             (error) => console.error("Fehler, bitte aktiviere den Standort", error),
             { enableHighAccuracy: true} //Standort anfrage
@@ -73,7 +77,7 @@ export default function Map(){
     const DEFAULT_ZOOM = 12;
 
     return(
-            <MapContainer className="h-full w-full" center={RHEIN_CENTER} zoom={DEFAULT_ZOOM}>
+            <MapContainer className={`h-full w-full ${isInsideRestrictedZone ? 'border-4 border-red-500' :'' }`} center={RHEIN_CENTER} zoom={DEFAULT_ZOOM}>
                 <TileLayer uattribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png">
                 </TileLayer>
