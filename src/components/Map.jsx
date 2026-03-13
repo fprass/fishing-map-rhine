@@ -25,6 +25,26 @@ export default function Map(){
         return () => navigator.geolocation.clearWatch(watchId)
     }, []);
 
+
+    function isInsideZone(point, polygon){
+        let isInside = false;
+
+        for(let i = 0; i < polygon.length; i++){
+            let j = (i +1) % polygon.length;
+
+            let xi = polygon[i][0];
+            let yi = polygon[i][1];
+
+            let xj = polygon[j][0];
+            let yj = polygon[j][1];
+
+            if ((yi > point[0]) !== (yj > point[0]) && point[1] < ((xj - xi) * (point[0] - yi)) / (yj - yi) + xi) {
+            isInside = !isInside;
+            }
+        }
+        return isInside;
+    }
+
     const userIcon = L.divIcon({
         html: `
         <div class='flex items-center justify-center'>
