@@ -77,7 +77,13 @@ export default function Map(){
     const DEFAULT_ZOOM = 12;
 
     return(
-            <MapContainer className={`h-full w-full ${isInsideRestrictedZone ? 'border-4 border-red-500' :'' }`} center={RHEIN_CENTER} zoom={DEFAULT_ZOOM}>
+        <div className={`relative h-full w-full justify-items-center ${isInsideRestrictedZone == true ? 'border-4 border-red-500' :'' }`}>
+            {isInsideRestrictedZone && (
+               <div className='absolute w-1/4 top-6 m-auto p-3 z-[1000] bg-red-500 rounded-xl shadow-lg text-center text-white'>
+                    <h1>Sie befinden sich in der Zone. Hier dürfen Sie nicht angeln!</h1>
+               </div> 
+            )}
+            <MapContainer center={RHEIN_CENTER} zoom={DEFAULT_ZOOM}>
                 <TileLayer uattribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png">
                 </TileLayer>
@@ -91,5 +97,6 @@ export default function Map(){
                     </Marker>
                 )}
             </MapContainer>
+        </div>
     );
 }
